@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffc2d1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  max-width: 400px;
+  width: 90%;
+  animation: fadeIn 0.8s ease;
+}
+
+h1, h2 {
+  color: #e91e63;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 12px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e6005c;
+}
+
+.options button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  background: #fff0f5;
+  color: #e91e63;
+  border: 1px solid #ff99bb;
+}
+
+.options button:hover {
+  background: #ffd6e7;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+  </style>
+</head>
+<body>  <div class="card" id="card">
+    <h1>Will You Be My Valentine?❤️</h1>
+    <p>Ada sesuatu kecil yang mau aku tunjukin buat kamuu...</p>
+    <button onclick="startGame()">Buka yaaa🎁</button>
+  </div>  <script>
+    const questions = [
+      {
+        question: "Kira-kira siapaa yaaa orang paling beruntung pas kenal kamu?",
+        options: ["Aku", "Tetangga kamu", "Temen kamu"],
+        correct: 0
+      },
+      {
+        question: "Siapa yaa yang selalu bikin aku semangat setiap hari?",
+        options: ["Game", "Kamu", "Cewe lain"],
+        correct: 1
+      },
+      {
+        question: "Siapa yang paling spesial di hati aku?",
+        options: ["Kucing", "Kamu", "Makanan gratis"],
+        correct: 1
+      }
+    ];
+
+    const romanticMessages = [
+      "Dari sekian banyak hal indah di dunia, kamu tetap jadi favorit akuu.",
+      "Makasii yaaa udah hadir di hidup akuu, kamu bikin aku lebih semangatt tiap harii.",
+      "Aku bersyukur banget bisa kenal kamuu.",
+      "Semoga kita bisa ngerayain hari Valentine sampe ke-100 bareng barengg yaaaa."
+    ];
+
+    let step = 0;
+
+    function startGame() {
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const card = document.getElementById("card");
+      const q = questions[step];
+
+      card.innerHTML = `<h2>${q.question}</h2><div class="options">${q.options.map((opt, i) =>
+        `<button onclick="checkAnswer(${i})">${opt}</button>`
+      ).join("")}</div>`;
+    }
+
+    function checkAnswer(index) {
+      if (index === questions[step].correct) {
+        step++;
+        if (step < questions.length) {
+          showQuestion();
+        } else {
+          showFinal();
+        }
+      } else {
+        alert("Kamu mah milihnya yang aneh-anehh");
+      }
+    }
+
+    function showFinal() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <h2>Buat kamuu</h2>
+        ${romanticMessages.map(msg => `<p>${msg}</p>`).join("")}
+        <h3>Happy Valentine's Day, Sayangg 🌹</h3>
+      `;
+    }
+  </script></body>
+</html>
